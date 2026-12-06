@@ -1,21 +1,21 @@
 {
   "tools": {
     "kubectl": [
-      "1.37.2",
-      "1.36.6",
-      "1.35.10"
+      "1.37.3",
+      "1.36.7",
+      "1.35.11"
     ],
     "helm": [
       "4.3.2",
       "3.22.1"
     ],
     "powershell": [
-      "7.6.10"
+      "7.7.0"
     ]
   },
   "latest": "1.36",
   "latestHelm": "3",
-  "revisionHash": "h5LOKl",
+  "revisionHash": "apZpSA",
   "deprecations": {
     "1.26": {
       "latestTag": "1.26@sha256:a0892db7be9d668eceba2ce0c56ed82b2a58ff205ffea27a98e40825143b63f0"
