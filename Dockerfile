@@ -28,7 +28,7 @@ RUN mkdir -p /opt/microsoft/powershell
 RUN tar zxf /tmp/powershell.tar.gz -C /opt/microsoft/powershell
 RUN chmod +x /opt/microsoft/powershell/pwsh
 
-FROM mcr.microsoft.com/dotnet/runtime-deps:8.0
+FROM mcr.microsoft.com/dotnet/runtime-deps:10.0
 
 # Take UID/GID 999 for ourselves before installing software-properties-common. In debian 12+ it sets up systemd-journal with GID 999
 # but we want to keep 999 from older versions of our Octopus container; customers assign permissions to it.
@@ -40,7 +40,7 @@ RUN groupadd -g 999 octopus \
     && echo 'octopus:265536:65536' >> /etc/subuid \
     && echo 'octopus:265536:65536' >> /etc/subgid
 
-RUN apt update && apt install -y jq=1.6-2.1+deb12u3 curl
+RUN apt-get update && apt-get install -y jq=1.7.1-3ubuntu0.24.04.* curl
 
 # copy exes from the builder container
 COPY --from=deps /bin/kubectl /bin/kubectl
